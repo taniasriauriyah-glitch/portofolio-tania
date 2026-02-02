@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    html {
+  scroll-behavior: smooth;
+}
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animasi Ngetik Satu Kali */
+    .typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3s steps(30) 1 normal both, blink 0.75s step-end infinite;
+  vertical-align: middle; /* Supaya teks "Hi, I'm" dan "Tania Sri Auriyah" sejajar */
+}
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Efek Klik pada Box */
+    .clickable:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .clickable:active {
+      transform: scale(0.98);
+      transition: transform 0.1s ease;
+    }
+
+    /* Efek pada Box Skill dan Kontak */
+    .box-with-stroke {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 16px;
+      background-color: #1f2937;
+      transition: all 0.3s ease-in-out;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .box-with-stroke:hover {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 8px 2px rgba(29, 78, 216, 0.7);
+    }
+
+    /* Efek Button dengan Stroke Menyala dan Warna Default */
+    .btn-glow {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-weight: 600;
+      color: white;
+      background-color: #1d4ed8;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-glow:hover {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 8px 2px rgba(29, 78, 216, 0.7);
+      color: #1d4ed8;
+      background-color: transparent;
+    }
+
+    .btn-glow:active {
+      transform: scale(0.98);
+    }
+
+    /* Persentase di bawah skill */
+    .skill-percentage {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    /* Modifikasi Profile Image */
+    .profile-image {
+      border: 4px solid #1d4ed8;
+      box-shadow: 0 0 12px rgba(29, 78, 216, 0.6);
+    }
+
+    /* Animasi fade-in */
+    .fade-in {
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+    }
+
+  #progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 0%;
+  background-color: #1d4ed8;
+  transition: width 0.25s ease-in-out;
+}
+  
+    /* Parallax effect */
+    .parallax {
+      background-image: url('background.jpg');
+      height: 100vh;
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+  /* Style untuk button Back to Top */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px; /* Lebar tombol */
+  height: 50px; /* Tinggi tombol */
+  background-color: #1d4ed8; /* Warna latar belakang biru */
+  color: white;
+  font-size: 24px;
+  border: none;
+  border-radius: 0; /* Membuat tombol persegi, tanpa sudut melengkung */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Efek hover */
+.back-to-top-btn:hover {
+  background-color: #1d4ed8cc; /* Warna lebih terang saat hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Efek klik */
+.back-to-top-btn:active {
+  transform: scale(0.95); /* Efek klik lebih kecil */
+}
+  
+    /* Scroll animation */
+    .scroll-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .scroll-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  
+  /* Style untuk loading spinner */
+.loading-spinner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Latar belakang transparan */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Agar spinner tampil di atas konten */
+}
+
+/* Spinner */
+.spinner {
+  border: 4px solid transparent;
+  border-top: 4px solid #1d4ed8; /* Warna spinner */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite; /* Animasi rotasi */
+}
+
+/* Animasi putar */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+  <audio id="bg-audio" loop>
+    <source src="tulus.mp3" type="audio/mpeg">
+    Your browser does not support the audio tag.
+  </audio>
+
+  <!-- Navbar -->
+  <nav class="p-5 bg-gray-800 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Portfolio</h1>
+      <ul class="flex gap-4">
+        <li><a href="#about" class="hover:text-gray-400">About</a></li>
+        <li><a href="#education" class="hover:text-gray-400">Education</a></li>
+        <li><a href="#skills" class="hover:text-gray-400">Skills</a></li>
+        <li><a href="#top-music" class="hover:text-gray-400">Music</a></li>
+        <li><a href="#contact" class="hover:text-gray-200">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header with Parallax Effect -->
+  <header class="min-h-screen flex items-center justify-center text-center bg-gray-900 relative parallax" id="home">
+  <div class="container mx-auto flex flex-col items-center fade-in" data-aos="fade-up">
+    <!-- Tombol Play Musik di Tengah -->
+    <button id="playMusic" class="absolute top-4 left-1/2 transform -translate-x-1/2 bg-yellow-500 text-white font-semibold py-2 px-6 rounded hover:bg-blue-600 transition duration-300 z-50">
+      Play Music
+    </button>
+
+    <img src="Tania.jpg" alt="Tania Cakep Banget!!!" class="w-32 h-32 rounded-full mb-4 object-cover profile-image">
+    <h1 class="text-4xl font-extrabold mb-2">
+      Hi, Aku <span class="text-blue-400 typing">Tania Sri Auriyah</span>
+    </h1>
+    <p class="text-lg text-gray-300 mb-6">الصبر والشكر يفتحان أبواباً كثيرة <br>Kesabaran dan bersyukur membuka banyak pintu</br></p>
+    <a href="#contact" class="btn-glow">Contact Me</a>
+  </div>
+</header>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-gray-800">
+    <div class="container mx-auto text-center fade-in" data-aos="fade-up">
+      <h2 class="text-3xl font-bold mb-4">About Me</h2>
+      <p class="text-gray-300 text-lg max-w-2xl mx-auto px-4">Haloo! Nama saya Tania Sri Auriyah, saya seorang anak tunggal di keluarga saya, dan saya lahir pada Tanggal 06 Bulan Maret Tahun 2009. Saya tinggal di Desa Sukamulya, Kecamatan Kertajati, Kabupaten Majalengka, Jawa Barat. Saya seorang pelajar di SMK Negeri 1 Majalengka dan saya mengambil jurusan RPL(Rekayasa Perangkat Lunak). Saya termasuk orang yang ceria, ramah, dan mudah berbaur dengan orang lain. Hobi saya adalah menyanyi, menari, dan yapping.
+    </div>
+  </section>
+  
+  <section id="education" class="py-20 bg-gray-800">
+    <div class="container mx-auto text-center fade-in" data-aos="fade-up">
+      <h2 class="text-3xl font-bold mb-6 text-white">Educational Background</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 px-5">
+        <!-- Song 1: Bumi ke Langit -->
+        <a href="https://maps.app.goo.gl/VvrUXJ8cruzJWxGt9" target="_blank" class="box-with-stroke clickable block bg-gray-700 rounded-lg p-4 transition duration-300">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4npcncJR44AGyJp76bfwaedO2r2IWInWoRAnqwtTGbSbv82hZLB9c1XDMy4wXJYwwh8Rvf_-mCkb63aFp7rDWVBPemGxaewpqg2DHzf7bErvaN3U9el7ljlOwH-wjVILtdeZ_nWdnQ=s1360-w1360-h1020-rw" alt="Labirin" class="w-12 h-12 object-cover rounded-full">
+            <p class="text-white">SD Negeri Sukamulya 1</p>
+          </div>
+        </a>
+        <a href="https://maps.app.goo.gl/MDNzzPU87QMATMMw7" target="_blank" class="box-with-stroke clickable block bg-gray-700 rounded-lg p-4 transition duration-300">
+          <div class="flex items-center gap-4">
+            <img src="mts.png" alt="Labirin" class="w-12 h-12 object-cover rounded-full">
+            <p class="text-white">MTS Negeri 8 Majalengka</p>
+          </div>
+        </a>
+        <!-- Song 2: Nina -->
+        <a href="https://maps.app.goo.gl/VJ1qLVi1oGAd3Mxf9" target="_blank" class="box-with-stroke clickable block bg-gray-700 rounded-lg p-4 transition duration-300">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nptPKxLQXHlObkVtd8aBH99unohcNtsBzqFMVj8G_hUtILQ4HZNjKbK6kzSY4AqFgC50e2At9k6CYFgFvghP2nQn3Jft7oobC_hdPf8mY5xRJ7-Ri5jQtxNQLNL3Re4x6P_P11HGQ=s1360-w1360-h1020-rw" alt="Somebody's Pleasure" class="w-12 h-12 object-cover rounded-full">
+            <p class="text-white">SMK Negeri 1 Majalengka</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+<section id="skills" class="py-20">
+  <div class="container mx-auto text-center fade-in" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-6">Skills</h2>
+    <div class="space-y-4 px-5">
+      <!-- HTML -->
+      <div class="box-with-stroke clickable scroll-fade">
+        <div class="flex items-center gap-4">
+          <i class="fab fa-html5 text-3xl text-orange-500"></i>
+          <p>HTML</p>
+        </div>
+        <p class="skill-percentage"></p>
+      </div>
+      <!-- CSS -->
+      <div class="box-with-stroke clickable scroll-fade">
+        <div class="flex items-center gap-4">
+          <i class="fab fa-css3-alt text-3xl text-blue-500"></i>
+          <p>CSS</p>
+        </div>
+        <p class="skill-percentage"></p>
+      </div>
+      <!-- JavaScript -->
+      <div class="box-with-stroke clickable scroll-fade">
+        <div class="flex items-center gap-4">
+          <i class="fab fa-js-square text-3xl text-yellow-500"></i>
+          <p>JavaScript</p>
+        </div>
+        <p class="skill-percentage"></p>
+      </div>
+      <!-- PHP -->
+      <div class="box-with-stroke clickable scroll-fade">
+        <div class="flex items-center gap-4">
+          <i class="fab fa-php text-3xl text-blue-600"></i>
+          <p>PHP</p>
+        </div>
+        <p class="skill-percentage"></p>
+      </div>
+      <!-- Java -->
+      <div class="box-with-stroke clickable scroll-fade">
+        <div class="flex items-center gap-4">
+          <i class="fab fa-java text-3xl text-red-600"></i>
+          <p>Java</p>
+        </div>
+        <p class="skill-percentage"></p>
+      </div>
+  
+  <!-- Top 5 Music Favorite Section -->
+<section id="top-music" class="py-20 bg-gray-800">
+  <div class="container mx-auto text-center fade-in" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-6 text-white">My 5 Favorite Music</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 px-5">
+      <!-- Song 1: Bumi ke Langit -->
+      <a href="https://open.spotify.com/intl-id/track/0pDmW5AOpl1Wi58Ob0xXB8?si=2d484c67c498449f" target="_blank" class="box-with-stroke clickable block bg-gray-700 rounded-lg p-4 transition duration-300">
+        <div class="flex items-center gap-4">
+          <img src="https://i.scdn.co/image/ab67616d0000b273b45389e5c90048351ad42039" alt="Labirin" class="w-12 h-12 object-cover rounded-full">
+          <p class="text-white">Labirin - Tulus</p>
+        </div>
+      </a>
+      <!-- Song 2: Nina -->
+      <a href="https://open.spotify.com/intl-id/track/3e1rs346dsDDwpqTRGlRZR?si=4cf941a01c63452c" target="_blank" class="box-with-stroke clickable block bg-gray-700 rounded-lg p-4 transition duration-300">
+        <div class="flex items-center gap-4">
+          <img src="https://i.scdn.co/image/ab67616d0000b2730104b1f71c7bd8e6e5ea1fd2" alt="Somebody's Pleasure" class="w-12 h-12 object-cover rounded-full">
+          <p class="text-white">Somebody's Pleasure - Aziz Hendra</p>
+        </div>
+      </a>
+      <!-- Song 3: Gemuruh Riuh -->
+      <a href="https://open.spotify.com/intl-id/track/3W4U7TEgILGpq0EmquurtH?si=c67d2a7ff37545b9" target="_blank" class="box-with-stroke clickable block bg-gray-700 rounded-lg p-4 transition duration-300">
+        <div class="flex items-center gap-4">
+          <img src="https://i.scdn.co/image/ab67616d0000b2736e0e899970f5868aea8251cb" alt="Old Love" class="w-12 h-12 object-cover rounded-full">
+          <p class="text-white">Old Love - Yuji, Putri Dahlia</p>
+        </div>
+      </a>
+      <!-- Song 4: 505 -->
+      <a href="https://open.spotify.com/intl-id/track/7flKzMJj46Ttsb62sM93zy?si=709a18aa3f0c4cc2" target="_blank" class="box-with-stroke clickable block bg-gray-700 rounded-lg p-4 transition duration-300">
+        <div class="flex items-center gap-4">
+          <img src="https://i.scdn.co/image/ab67616d0000b273cc8f0f926bc44f4b52452a42" alt="Ours To Keep" class="w-12 h-12 object-cover rounded-full">
+          <p class="text-white">Ours To Keep - Kendis, Adis</p>
+        </div>
+      </a>
+      <!-- Song 5: Nresnani -->
+      <a href="https://open.spotify.com/intl-id/track/1RaJdXCj61oSRUUciGKoWe?si=2906bfc861574f27" target="_blank" class="box-with-stroke clickable block bg-gray-700 rounded-lg p-4 transition duration-300">
+        <div class="flex items-center gap-4">
+          <img src="https://i.scdn.co/image/ab67616d0000b273b55b8d4574f736630e8469ab" alt="Bergema Sampai Selamanya" class="w-12 h-12 object-cover rounded-full">
+          <p class="text-white">Bergema Sampai Selamanya - Nadhif Basalamah</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- Contact Section -->
+<section id="contact" class="py-20">
+  <div class="container mx-auto text-center fade-in" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-6">Contact Me</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 px-5">
+      <a href="https://www.instagram.com/yieptaniaa_" target="_blank" class="box-with-stroke clickable block">
+        <div class="flex items-center gap-4 text-white-400">
+          <i class="fab fa-instagram text-3xl"></i>
+          <p>Instagram</p>
+        </div>
+      </a>
+      <a href="https://www.facebook.com/Tania Sri Auriyah" target="_blank" class="box-with-stroke clickable block">
+        <div class="flex items-center gap-4 text-white-600">
+          <i class="fab fa-facebook-f text-3xl"></i>
+          <p>Facebook</p>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@taniaauriyah" target="_blank" class="box-with-stroke clickable block">
+        <div class="flex items-center gap-4 text-white">
+          <i class="fab fa-tiktok text-3xl"></i>
+          <p>TikTok</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+  
+  <!-- Back to Top Button -->
+<button id="backToTop" class="back-to-top-btn">
+  ↑
+</button>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-800 py-6 text-center">
+    <p class="text-white-400">© 2025 Tania Sri Auriyah. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const elements = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      });
+      elements.forEach((el) => observer.observe(el));
+
+      // Scroll fade for skills section
+      const scrollFadeElements = document.querySelectorAll('.scroll-fade');
+      const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      });
+      scrollFadeElements.forEach((el) => scrollObserver.observe(el));
+    });
+  
+  // Pemisah
+const backToTopBtn = document.getElementById("backToTop");
+
+// Tambahkan event scroll untuk menampilkan/menyembunyikan tombol
+window.onscroll = function() {
+  if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+    backToTopBtn.style.display = "block"; // Tampilkan tombol saat scroll lebih dari 50px
+  } else {
+    backToTopBtn.style.display = "none"; // Sembunyikan tombol saat scroll kurang dari 50px
+  }
+};
+
+// Scroll ke atas saat tombol diklik
+backToTopBtn.addEventListener("click", function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+  
+  // Pemisah
+  const playButton = document.getElementById('playMusic');
+  const bgAudio = document.getElementById('bg-audio');
+
+  playButton.addEventListener('click', () => {
+    bgAudio.play(); // Mulai memutar musik
+    playButton.style.display = 'none'; // Sembunyikan tombol
+  });
+  </script>
+</body>
+</html>
